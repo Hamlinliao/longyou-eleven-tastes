@@ -1,5 +1,7 @@
 # 龙游十一味 · A Taste of Longyou
 
+[![build](https://github.com/Hamlinliao/longyou-eleven-tastes/actions/workflows/build.yml/badge.svg)](https://github.com/Hamlinliao/longyou-eleven-tastes/actions/workflows/build.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-17130f.svg)](LICENSE)
+
 > 人生一味，龙游很美味。
 > 一场江南冬雨里的手绘风物食图 —— 十一款龙游风味，沿八卦圆环次第入场，每一味都有独立的色、香、味、声。
 
@@ -12,7 +14,7 @@
 
 ## 演示与成片
 
-- **录屏成片（79.9s · BGM 纯享版）**：见 [Releases](../../releases) 中的 `longyou-eleven-tastes-demo-bgm.mp4`（2560×1608 / 60fps / H.264 / AAC；仅配乐，无环境音与食音；止于回到首页）。本地成片位于仓库上级目录 `../龙游十一味-BGM纯享剪辑.mp4`。
+- **录屏成片（79.9s · BGM 纯享版）**：见 [Releases](https://github.com/Hamlinliao/longyou-eleven-tastes/releases) 中的 `longyou-eleven-tastes-demo-bgm.mp4`（2560×1608 / 60fps / H.264 / AAC；仅配乐，无环境音与食音；止于回到首页）。本地成片位于仓库上级目录 `../龙游十一味-BGM纯享剪辑.mp4`。
 - **页面实机截图**：见下方与 [`docs/screenshots/`](docs/screenshots/)。
 - **本地体验**：`npm install && npm run dev`，打开终端提示的本地地址（见「运行」）。
 
@@ -115,7 +117,7 @@ npm install && npm run dev   # Node 20.19+ / 22+ (tested on Node 24)
 
 ## 录屏成片 · BGM 纯享版
 
-- 成片：[Releases](../../releases) → `longyou-eleven-tastes-demo-bgm.mp4`；不直接提交进仓库（约 40MB），以 Release 附件分发。本地成片：`../龙游十一味-BGM纯享剪辑.mp4`；发布脚本会自动上传。
+- 成片：[Releases](https://github.com/Hamlinliao/longyou-eleven-tastes/releases) → `longyou-eleven-tastes-demo-bgm.mp4`；不直接提交进仓库（约 40MB），以 Release 附件分发。本地成片：`../龙游十一味-BGM纯享剪辑.mp4`；发布脚本会自动上传。
 - 规格：**2560×1608 / 60fps / H.264 High@5.1 / AAC 256k 48kHz / 79.90s / ≈40MB**，`faststart`，可直接分享或上传。
 - 画面剪辑：保留 `0 – 79.90s`；录屏 `78.0s` 起由终章回到首页，`79.90s` 首页稳定，`79.95s` 起出现黑屏/窗口切换与重复首页，其后（至 111.33s）全部剪掉。实际结尾停在首页，停留约 1.9 秒。
 - 声音：**仅保留配乐《龙游拾味》**，不含环境音、食物音效或其它声音（原始录屏本身没有音轨）；自配乐主旋律（11.2s）起播，画面 0.15s 开始、0.9s 淡入；77.7s 起 2.2s 淡出；整体 **−15.0 LUFS**，真峰值 −6.0 dBFS，AAC 立体声。
@@ -146,7 +148,7 @@ npm install && npm run dev   # Node 20.19+ / 22+ (tested on Node 24)
 ## 运行
 
 ```bash
-git clone https://github.com/<your-github-username>/longyou-eleven-tastes.git
+git clone https://github.com/Hamlinliao/longyou-eleven-tastes.git
 cd longyou-eleven-tastes
 npm install
 npm run dev        # http://127.0.0.1:4173
@@ -156,7 +158,7 @@ npm run build && npm run preview
 - 环境：Node 20.19+ / 22+（本项目在 Node 24 下开发与验收）/ Vite 7 / GSAP 3；无 React、无 CSS 框架、无图片/音频 CDN。
 - 仓库已提交 `package-lock.json`；也可用 `npm ci` 复现依赖。
 - 需要 Python + Pillow + numpy 才能重跑素材/配乐管线；仅运行站点不需要 Python。
-- 本目录已完成 `git init`、`main` 分支与初始提交；推送到 GitHub、创建 Release 并上传成片见 [`docs/publishing.md`](docs/publishing.md)（或运行 `GITHUB_TOKEN=... ./tools/publish_github.sh`）。
+- 仓库已发布：**<https://github.com/Hamlinliao/longyou-eleven-tastes>**；`v1.0.0` Release 与成片见 [Releases](https://github.com/Hamlinliao/longyou-eleven-tastes/releases/tag/v1.0.0)。后续版本的一键发布流程见 [`docs/publishing.md`](docs/publishing.md)。
 
 ## 目录
 

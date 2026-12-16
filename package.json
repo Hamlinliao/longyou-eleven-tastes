@@ -13,6 +13,14 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hamlinliao/longyou-eleven-tastes.git"
+  },
+  "homepage": "https://github.com/Hamlinliao/longyou-eleven-tastes#readme",
+  "bugs": {
+    "url": "https://github.com/Hamlinliao/longyou-eleven-tastes/issues"
+  },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/liu-jian-mao-cao": "^5.3.0",

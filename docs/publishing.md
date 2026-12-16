@@ -1,9 +1,8 @@
 # 发布到 GitHub · Publishing
 
-本目录已准备好本地 Git 仓库（`main` 分支 + 初始提交、MIT LICENSE、`.gitignore`、CI workflow）。  
-**当前状态：尚未创建 GitHub 远程仓库，也尚未推送**（上传时 GitHub 设备授权未完成；未保存任何令牌）。
+**当前状态：已发布** — 仓库 <https://github.com/Hamlinliao/longyou-eleven-tastes>，`v1.0.0` Release 与成片 `longyou-eleven-tastes-demo-bgm.mp4` 已上传，CI 构建通过。
 
-准备好后，任选下面一种方式，几分钟即可公开。
+本文档保留为**后续版本 / 重新发布**的操作说明。首次发布即通过下方「一键脚本」完成（GitHub CLI 设备码授权 → 自动建库、push、Release、上传成片）。
 
 ---
 
@@ -20,7 +19,7 @@
   brew install gh
   gh auth login          # GitHub.com → HTTPS → Login with a web browser
   ./tools/publish_github.sh --dry-run   # 先看计划（不联网、不写入）
-  ./tools/publish_github.sh
+  ./tools/publish_github.sh --tag v1.0.1
   ```
   `gh auth token` 会被脚本自动读取，无需手动复制。
 
@@ -45,7 +44,8 @@
 ```
 
 脚本不会强制覆盖已有仓库：如果同名仓库已存在且属于你，会尝试普通 push；push 失败会保留现状并给出提示。  
-令牌只通过环境变量传给 `git`/`curl`，不会写入 `.git/config` 或仓库文件。
+令牌只通过环境变量传给 `git`/`curl`，不会写入 `.git/config` 或仓库文件。  
+对已存在的 tag，脚本会复用现有 Release，并跳过已上传的同名附件；发布新版本时请用 `--tag vX.Y.Z`。
 
 ### 3. 脚本会得到什么
 
