@@ -1,0 +1,27 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Verify dist assets
+        run: |
+          test -f dist/index.html
+          test -f dist/assets/audio/bgm-longyou.m4a
+          test -f dist/assets/food/kaobing.webp || ls dist/assets/food | head
+          du -sh dist

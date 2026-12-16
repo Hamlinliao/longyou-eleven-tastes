@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="11" fill="#f2e8d8"/>
+  <rect x="15" y="9" width="34" height="46" rx="5" fill="#a43b25" transform="rotate(-2 32 32)"/>
+  <rect x="18.5" y="12.5" width="27" height="39" rx="3.5" fill="none" stroke="#f9eddc" stroke-opacity=".55" stroke-width="1.2" transform="rotate(-2 32 32)"/>
+  <g fill="#f9eddc" font-family="'Songti SC','STSong',serif" font-weight="600" font-size="17" text-anchor="middle">
+    <text x="32" y="31">龙</text>
+    <text x="32" y="49">游</text>
+  </g>
+</svg>

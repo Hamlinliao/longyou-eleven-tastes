@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F2E8D8" />
+    <meta name="description" content="龙游十一味 —— 人生一味，龙游很美味。一场江南冬雨里的手绘风物食图。A Taste of Longyou." />
+    <title>龙游十一味 · A Taste of Longyou</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      html, body { margin: 0; background: #F2E8D8; }
+      body { color: #1b1611; }
+    </style>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="app" data-view="intro">
+      <div class="paper-bg" aria-hidden="true">
+        <div class="paper-wash"></div>
+        <div class="paper-grain"></div>
+        <div class="paper-vignette"></div>
+      </div>
+
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+      <header class="hud-top" id="hud-top">
+        <button class="brand" type="button" data-action="brand" aria-label="龙游十一味 · 返回首页">
+          <span class="brand-seal" aria-hidden="true"><span>龙游</span></span>
+          <span class="brand-copy">
+            <span class="brand-cn">龙游十一味</span>
+            <span class="brand-en">LONGYOU · ELEVEN TASTES</span>
+          </span>
+        </button>
+
+        <div class="audio-ctl" id="audio-ctl">
+          <button class="sound-btn" id="sound-btn" type="button" data-action="mute" aria-label="声音开关" aria-pressed="false" title="声音开关">
+            <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" />
+              <path class="wave wave-1" d="M15.3 9.2c1.1 1.1 1.1 4.5 0 5.6" />
+              <path class="wave wave-2" d="M17.8 6.8c2.2 2.3 2.2 8.1 0 10.4" />
+              <path class="mute-slash" d="M5 5l14 14" />
+            </svg>
+          </button>
+          <input class="volume" id="volume" type="range" min="0" max="100" value="72" step="1" aria-label="总音量" />
+          <span class="audio-label" aria-hidden="true">声</span>
+          <button class="mixer-btn" id="mixer-btn" type="button" data-action="mixer" aria-label="三轨混音" aria-expanded="false" aria-controls="mixer-panel" title="三轨混音：配乐 / 环境 / 食音">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h7M15 17h5" />
+              <circle cx="15" cy="7" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="13" cy="17" r="2" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="mixer-panel" id="mixer-panel" role="group" aria-label="三轨混音" hidden>
+        <div class="mixer-head">
+          <span class="mixer-title">三轨混音</span>
+          <span class="mixer-en">SOUND MIX</span>
+        </div>
+        <label class="mix-row" for="mix-bgm">
+          <span class="mix-name"><b>配乐</b><i>BGM</i></span>
+          <input class="mix-range" id="mix-bgm" data-track="bgm" type="range" min="0" max="100" step="1" value="20" aria-label="配乐音量" />
+          <output class="mix-val" id="mix-bgm-val">20</output>
+        </label>
+        <label class="mix-row" for="mix-ambience">
+          <span class="mix-name"><b>环境</b><i>Ambience</i></span>
+          <input class="mix-range" id="mix-ambience" data-track="ambience" type="range" min="0" max="100" step="1" value="10" aria-label="环境音量" />
+          <output class="mix-val" id="mix-ambience-val">10</output>
+        </label>
+        <label class="mix-row" for="mix-sfx">
+          <span class="mix-name"><b>食音</b><i>Food SFX</i></span>
+          <input class="mix-range" id="mix-sfx" data-track="sfx" type="range" min="0" max="100" step="1" value="72" aria-label="食音音量" />
+          <output class="mix-val" id="mix-sfx-val">72</output>
+        </label>
+        <div class="mixer-note">首尾配乐轻扬 · 单品自动压低 · 食音为主</div>
+      </div>
+
+      <main id="home-view" class="home-view" aria-label="龙游十一味 · 八卦食图">
+        <div class="home-stage" id="home-stage">
+          <svg class="ring-deco" id="ring-deco" aria-hidden="true"></svg>
+          <div class="home-center" id="home-center">
+            <div class="center-ornament" aria-hidden="true">
+              <span class="orn-line"></span>
+              <span class="orn-dot"></span>
+              <span class="orn-line"></span>
+            </div>
+            <h1 class="center-cn">
+              <span class="line">人生一味，</span>
+              <span class="line">龙游很美味</span>
+            </h1>
+            <div class="center-en">A Taste of Longyou</div>
+            <div class="center-hint" id="center-hint">轻点一味，细品其味</div>
+          </div>
+          <div class="ring-nodes" id="ring-nodes"></div>
+        </div>
+        <aside class="side-note side-left" aria-hidden="true">江南冬雨　一味龙游</aside>
+        <aside class="side-note side-right" aria-hidden="true">LONGYOU · ZHEJIANG　A TASTE OF LONGYOU</aside>
+      </main>
+
+      <main id="detail-view" class="detail-view" aria-label="单品沉浸展示" hidden>
+        <div class="detail-inner">
+          <div class="detail-head">
+            <span class="detail-series">龙游十一味</span>
+            <span class="detail-index" id="detail-index">01 <i>/</i> 11</span>
+          </div>
+          <div class="detail-stage" id="detail-stage">
+            <div class="stage-wash" aria-hidden="true"></div>
+            <svg class="stage-enso" viewBox="0 0 600 400" aria-hidden="true">
+              <path class="enso-stroke enso-a" d="M312 44c88 4 154 57 164 137 10 82-48 150-142 166-96 16-190-32-218-114C90 156 142 76 236 52c37-10 78-11 117-4" />
+              <path class="enso-stroke enso-b" d="M300 58c82 0 146 48 160 122 15 80-36 146-122 166-91 21-182-18-214-92-32-76 12-152 98-180 26-9 52-13 78-16" />
+            </svg>
+            <div class="detail-food-wrap" id="detail-food-wrap">
+              <img class="detail-food" id="detail-food" alt="" draggable="false" />
+            </div>
+            <div class="detail-overlay" id="detail-overlay" aria-hidden="true"></div>
+            <span class="stage-index" id="stage-index" aria-hidden="true">壹</span>
+          </div>
+          <div class="detail-info" id="detail-info">
+            <h2 class="detail-cn" id="detail-cn"></h2>
+            <div class="detail-en" id="detail-en"></div>
+            <div class="detail-rule" aria-hidden="true"><span></span></div>
+            <div class="detail-notes" id="detail-notes"></div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="hud-bottom" id="hud-bottom">
+        <div class="auto-progress" id="auto-progress" aria-hidden="true"><span></span></div>
+        <nav class="dock" aria-label="播放与导航控制">
+          <button class="dock-btn dock-side" type="button" data-action="prev" aria-label="上一款" title="上一款">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 8 12l6.5 5.5" /></svg>
+            <span class="dock-lbl">上一款</span>
+          </button>
+          <button class="dock-btn dock-auto" id="btn-auto" type="button" data-action="auto" aria-label="自动顺序播放" title="自动顺序播放">
+            <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M9 6.4v11.2L18 12 9 6.4Z" /></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8.5 6.5v11M15.5 6.5v11" /></svg>
+            <span class="dock-lbl">自动播放</span>
+          </button>
+          <button class="dock-btn dock-side" type="button" data-action="next" aria-label="下一款" title="下一款">
+            <span class="dock-lbl">下一款</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 16 12l-6.5 5.5" /></svg>
+          </button>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <button class="dock-btn dock-home" type="button" data-action="home" aria-label="返回首页" title="返回首页">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11.2 12 5l7.5 6.2M6.6 10v8.2h10.8V10M10 18.2v-4.7h4v4.7" /></svg>
+            <span class="dock-lbl">返回食图</span>
+          </button>
+          <button class="dock-btn dock-finale" type="button" data-action="finale" aria-label="终章 · A Taste of Love" title="终章 · A Taste of Love">
+            <span class="finale-seal" aria-hidden="true">游</span>
+            <span class="dock-lbl">终章</span>
+          </button>
+        </nav>
+      </footer>
+
+      <div id="finale-layer" class="finale-layer" aria-hidden="true"></div>
+
+      <div class="entry" id="entry" role="button" tabindex="0" aria-label="轻触纸面，开启龙游十一味">
+        <div class="entry-inner">
+          <div class="entry-seal" aria-hidden="true"><span>龙游</span></div>
+          <div class="entry-brush" aria-hidden="true"></div>
+          <div class="entry-cn">轻触纸面</div>
+          <div class="entry-sub">听一场江南冬雨</div>
+          <div class="entry-en">A Taste of Longyou</div>
+        </div>
+        <div class="entry-foot">
+          <span>龙游十一味</span>
+          <i></i>
+          <span>手绘风物</span>
+        </div>
+        <div class="entry-veil" aria-hidden="true"></div>
+      </div>
+    </div>
+    <noscript>
+      <div style="position:fixed;inset:0;display:grid;place-items:center;background:#F2E8D8;font-family:serif;color:#1b1611;text-align:center;padding:24px">
+        <div>龙游十一味 · A Taste of Longyou<br /><small>请开启 JavaScript 以体验这席手绘风物。</small></div>
+      </div>
+    </noscript>
+  </body>
+</html>

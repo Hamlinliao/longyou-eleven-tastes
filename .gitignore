@@ -1,0 +1,22 @@
+# dependencies & builds
+node_modules/
+dist/
+*.log
+
+# local / OS
+.DS_Store
+.env
+.env.*
+*.local
+
+# generated QA / intermediate artefacts (regenerable from scripts)
+tools/_preview/
+tools/masters/
+tools/audio/__pycache__/
+tools/__pycache__/
+tools/video/bgm-only-mix.wav
+tools/video/*.mp4
+
+# scratch analysis scripts kept locally only
+tools/_*.py
+tools/shot-*.mjs

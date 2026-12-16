@@ -1,0 +1,1172 @@
+{
+  "paper": "#F2E8D8",
+  "paperRgb": [
+    242,
+    232,
+    216
+  ],
+  "order": [
+    "kaobing",
+    "rouyuan",
+    "yatou",
+    "fagao",
+    "conghuarou",
+    "hu",
+    "duachang",
+    "huntun",
+    "mantou",
+    "youdunzi",
+    "shuijinggao"
+  ],
+  "generatedBy": "tools/build_sprites.py + tools/write_art_json.py",
+  "sources": "tools/raw-<id>.png (hand-painted 3:2 sources; food pixels/brushwork/glaze untouched, paper tone normalized to #F2E8D8)",
+  "alpha": {
+    "format": "RGBA WebP, straight (non-premultiplied) alpha, lossy q94 / alpha q100; PNG masters in tools/masters/",
+    "matte": "content-aware organic feather: opaque food/shadows/crumbs/splashes/steam, soft tail, zero-alpha crop boundary, baked text regions forced to alpha 0",
+    "background": "transparent (no paper rectangle). Edge pixels are tone-normalized to #F2E8D8 so they blend into the paper page.",
+    "groundShadow": "original painted shadows are preserved as part of the sprite (semi-transparent at edges); no invented heavy shadow"
+  },
+  "pageIntegration": {
+    "targetPaper": "#F2E8D8",
+    "measuredPage": "centre ~rgb(238,228,212), top-left ~rgb(248,241,228), bottom-right corner ~rgb(222,208,189) with current CSS because paper-wash/vignette gradients darken edges; sprites are tone-normalised to #F2E8D8, matching the centre within ~3-4 RGB units",
+    "note": "Sprites carry a soft tone-normalised feather + original painted shadows; they are intended to sit directly on the paper field (no cards/borders). If the page CSS wash/vignette is changed, keep the area behind food near #F2E8D8."
+  },
+  "textures": {
+    "grain": {
+      "src": "/assets/textures/paper-grain.png",
+      "width": 1024,
+      "height": 1024,
+      "seamless": true,
+      "tile": "repeat",
+      "meanRgb": [
+        253,
+        252,
+        250
+      ],
+      "notes": "seamless cold-press watercolour paper tile in warm near-white: multi-scale mottling + tooth + faint fibres (mean ~253,252,250, std ~2.2). Designed as a multiply overlay on the #F2E8D8 page (CSS .paper-grain: opacity .62, mix-blend-mode: multiply) so the page stays ~rgb(239,230,214) at centre; if used with normal blending instead, keep opacity low (~0.1) or it lightens the page."
+    },
+    "wash": {
+      "src": "/assets/textures/paper-wash.png",
+      "width": 1600,
+      "height": 1200,
+      "seamless": false,
+      "tile": "cover",
+      "meanRgb": [
+        242,
+        232,
+        216
+      ],
+      "notes": "optional: very soft warm mottling + gentle vignette centred on #F2E8D8 for a page background wash; layer the grain tile (multiply) on top. Not required by the current CSS (which builds the wash with radial gradients)."
+    }
+  },
+  "dishes": {
+    "kaobing": {
+      "id": "kaobing",
+      "cn": "烤饼",
+      "en": "Longyou Baked Flatbread",
+      "src": "/assets/food/kaobing.webp",
+      "width": 1070,
+      "height": 762,
+      "aspect": 1.4042,
+      "cropSource": [
+        0.0551,
+        0.0045,
+        0.8512,
+        0.8549
+      ],
+      "cropSourcePx": [
+        74,
+        4,
+        1144,
+        766
+      ],
+      "textRemoved": true,
+      "notes": "Two baked flatbreads, cut face + chili-oil drip, crumbs and painted steam kept.",
+      "anchors": {
+        "steam": [
+          [
+            0.4584,
+            0.1594
+          ],
+          [
+            0.7096,
+            0.1241
+          ],
+          [
+            0.8855,
+            0.2534
+          ]
+        ],
+        "hero": [
+          0.6594,
+          0.5592
+        ],
+        "drip": [
+          0.785,
+          0.7238
+        ],
+        "crumb": [
+          0.8494,
+          0.8975
+        ],
+        "bite": [
+          0.7975,
+          0.3945
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.42,
+            0.14
+          ],
+          [
+            0.62,
+            0.11
+          ],
+          [
+            0.76,
+            0.22
+          ]
+        ],
+        "hero": [
+          0.58,
+          0.48
+        ],
+        "drip": [
+          0.68,
+          0.62
+        ],
+        "crumb": [
+          0.74,
+          0.82
+        ],
+        "bite": [
+          0.69,
+          0.34
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.99,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "drip": [
+          1.0
+        ],
+        "crumb": [
+          0.42
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0225,
+        0.0315,
+        0.9775,
+        0.9698
+      ]
+    },
+    "shuijinggao": {
+      "id": "shuijinggao",
+      "cn": "水晶糕",
+      "en": "Crystal Jelly",
+      "src": "/assets/food/shuijinggao.webp",
+      "width": 820,
+      "height": 614,
+      "aspect": 1.3355,
+      "cropSource": [
+        0.1838,
+        0.1551,
+        0.7939,
+        0.8404
+      ],
+      "cropSourcePx": [
+        247,
+        139,
+        1067,
+        753
+      ],
+      "textRemoved": true,
+      "notes": "Crystal jelly with mint leaf; soft gel shadow kept, heavy paper grain removed by component filter.",
+      "anchors": {
+        "steam": [
+          [
+            0.3872,
+            0.02
+          ],
+          [
+            0.6494,
+            0.02
+          ]
+        ],
+        "hero": [
+          0.5511,
+          0.5324
+        ],
+        "crumb": [
+          0.8547,
+          0.8923
+        ],
+        "bite": [
+          0.715,
+          0.3865
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.42,
+            0.16
+          ],
+          [
+            0.58,
+            0.12
+          ]
+        ],
+        "hero": [
+          0.52,
+          0.52
+        ],
+        "crumb": [
+          0.74,
+          0.82
+        ],
+        "bite": [
+          0.62,
+          0.42
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "crumb": [
+          0.56
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0281,
+        0.0375,
+        0.9719,
+        0.9625
+      ]
+    },
+    "yatou": {
+      "id": "yatou",
+      "cn": "鸭头",
+      "en": "Braised Duck Heads",
+      "src": "/assets/food/yatou.webp",
+      "width": 941,
+      "height": 823,
+      "aspect": 1.1434,
+      "cropSource": [
+        0.1562,
+        0.0,
+        0.8564,
+        0.9185
+      ],
+      "cropSourcePx": [
+        210,
+        0,
+        1151,
+        823
+      ],
+      "textRemoved": true,
+      "notes": "Braised duck heads; painted steam wisps at top/left kept, bottom title removed with a bottom-centre notch.",
+      "anchors": {
+        "steam": [
+          [
+            0.4053,
+            0.0871
+          ],
+          [
+            0.6338,
+            0.1415
+          ],
+          [
+            0.2482,
+            0.2177
+          ]
+        ],
+        "hero": [
+          0.6052,
+          0.3484
+        ],
+        "crumb": [
+          0.8909,
+          0.8492
+        ],
+        "bite": [
+          0.7532,
+          0.5304
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.44,
+            0.08
+          ],
+          [
+            0.6,
+            0.13
+          ],
+          [
+            0.33,
+            0.2
+          ]
+        ],
+        "hero": [
+          0.58,
+          0.32
+        ],
+        "crumb": [
+          0.78,
+          0.78
+        ],
+        "bite": [
+          0.71,
+          0.46
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "crumb": [
+          1.0
+        ],
+        "bite": [
+          0.91
+        ]
+      },
+      "alphaBBox": [
+        0.0255,
+        0.0097,
+        0.9745,
+        0.972
+      ]
+    },
+    "fagao": {
+      "id": "fagao",
+      "cn": "发糕",
+      "en": "Longyou Steamed Rice Cake",
+      "src": "/assets/food/fagao.webp",
+      "width": 1100,
+      "height": 620,
+      "aspect": 1.7742,
+      "cropSource": [
+        0.1928,
+        0.2067,
+        0.8627,
+        0.7732
+      ],
+      "cropSourcePx": [
+        361,
+        258,
+        1615,
+        965
+      ],
+      "textRemoved": true,
+      "notes": "Steamed rice cakes; pale cake faces fully preserved (hole-filled), painted shadow right kept; faint steam dropped.",
+      "anchors": {
+        "steam": [
+          [
+            0.3988,
+            0.02
+          ],
+          [
+            0.6078,
+            0.02
+          ],
+          [
+            0.2197,
+            0.0234
+          ]
+        ],
+        "hero": [
+          0.4585,
+          0.6236
+        ],
+        "crumb": [
+          0.7871,
+          0.9273
+        ],
+        "bite": [
+          0.369,
+          0.8707
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.46,
+            0.1
+          ],
+          [
+            0.6,
+            0.16
+          ],
+          [
+            0.34,
+            0.22
+          ]
+        ],
+        "hero": [
+          0.5,
+          0.56
+        ],
+        "crumb": [
+          0.72,
+          0.86
+        ],
+        "bite": [
+          0.44,
+          0.7
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "crumb": [
+          0.42
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0264,
+        0.0468,
+        0.9736,
+        0.9532
+      ]
+    },
+    "conghuarou": {
+      "id": "conghuarou",
+      "cn": "葱花肉",
+      "en": "Crispy Scallion Pork Fritters",
+      "src": "/assets/food/conghuarou.webp",
+      "width": 769,
+      "height": 564,
+      "aspect": 1.3635,
+      "cropSource": [
+        0.1875,
+        0.1507,
+        0.7597,
+        0.7801
+      ],
+      "cropSourcePx": [
+        252,
+        135,
+        1021,
+        699
+      ],
+      "textRemoved": true,
+      "notes": "Crispy scallion pork fritters; crumbs and watercolour shadow kept.",
+      "anchors": {
+        "steam": [
+          [
+            0.3364,
+            0.02
+          ],
+          [
+            0.686,
+            0.02
+          ]
+        ],
+        "hero": [
+          0.6336,
+          0.7456
+        ],
+        "crumb": [
+          0.8451,
+          0.9236
+        ],
+        "bite": [
+          0.918,
+          0.4281
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.38,
+            0.12
+          ],
+          [
+            0.58,
+            0.1
+          ]
+        ],
+        "hero": [
+          0.55,
+          0.62
+        ],
+        "crumb": [
+          0.72,
+          0.82
+        ],
+        "bite": [
+          0.72,
+          0.4
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "crumb": [
+          0.48
+        ],
+        "bite": [
+          0.91
+        ]
+      },
+      "alphaBBox": [
+        0.0312,
+        0.0409,
+        0.9701,
+        0.9574
+      ]
+    },
+    "hu": {
+      "id": "hu",
+      "cn": "糊",
+      "en": "Savory Rice-Paste Soup",
+      "src": "/assets/food/hu.webp",
+      "width": 1100,
+      "height": 805,
+      "aspect": 1.3665,
+      "cropSource": [
+        0.0,
+        0.0045,
+        0.8371,
+        0.923
+      ],
+      "cropSourcePx": [
+        0,
+        4,
+        1125,
+        827
+      ],
+      "textRemoved": true,
+      "notes": "Rice-paste bowl with full left spoon handle; wide watercolour shadow kept, bottom title notched out.",
+      "anchors": {
+        "steam": [
+          [
+            0.5734,
+            0.1258
+          ],
+          [
+            0.7646,
+            0.1911
+          ],
+          [
+            0.669,
+            0.0605
+          ]
+        ],
+        "hero": [
+          0.669,
+          0.4197
+        ],
+        "drip": [
+          0.675,
+          0.4306
+        ],
+        "crumb": [
+          0.7916,
+          0.7749
+        ],
+        "bite": [
+          0.669,
+          0.6484
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.48,
+            0.12
+          ],
+          [
+            0.64,
+            0.18
+          ],
+          [
+            0.56,
+            0.06
+          ]
+        ],
+        "hero": [
+          0.56,
+          0.39
+        ],
+        "drip": [
+          0.565,
+          0.4
+        ],
+        "crumb": [
+          0.68,
+          0.76
+        ],
+        "bite": [
+          0.56,
+          0.6
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "drip": [
+          1.0
+        ],
+        "crumb": [
+          0.4
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0073,
+        0.0299,
+        0.9791,
+        0.9714
+      ]
+    },
+    "duachang": {
+      "id": "duachang",
+      "cn": "dua肠",
+      "en": "Sticky Rice Sausage",
+      "src": "/assets/food/duachang.webp",
+      "width": 998,
+      "height": 623,
+      "aspect": 1.6019,
+      "cropSource": [
+        0.131,
+        0.1674,
+        0.8735,
+        0.8627
+      ],
+      "cropSourcePx": [
+        176,
+        150,
+        1174,
+        773
+      ],
+      "textRemoved": true,
+      "notes": "Sticky rice sausage; source was already textless, only paper tone normalized and edges feathered.",
+      "anchors": {
+        "steam": [
+          [
+            0.5509,
+            0.02
+          ],
+          [
+            0.7663,
+            0.02
+          ]
+        ],
+        "hero": [
+          0.3489,
+          0.8235
+        ],
+        "crumb": [
+          0.8285,
+          0.7605
+        ],
+        "bite": [
+          0.3354,
+          0.8523
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.54,
+            0.1
+          ],
+          [
+            0.7,
+            0.16
+          ]
+        ],
+        "hero": [
+          0.39,
+          0.74
+        ],
+        "crumb": [
+          0.78,
+          0.85
+        ],
+        "bite": [
+          0.38,
+          0.76
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "crumb": [
+          0.47
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0261,
+        0.0402,
+        0.9739,
+        0.9598
+      ]
+    },
+    "huntun": {
+      "id": "huntun",
+      "cn": "清朝馄饨",
+      "en": "Qing Dynasty Wontons",
+      "src": "/assets/food/huntun.webp",
+      "width": 875,
+      "height": 761,
+      "aspect": 1.1498,
+      "cropSource": [
+        0.1362,
+        0.0446,
+        0.7872,
+        0.894
+      ],
+      "cropSourcePx": [
+        183,
+        40,
+        1058,
+        801
+      ],
+      "textRemoved": true,
+      "notes": "Wonton bowl with spoon handle; soft shadow kept, bottom title notched out.",
+      "anchors": {
+        "steam": [
+          [
+            0.5281,
+            0.02
+          ],
+          [
+            0.7739,
+            0.0887
+          ],
+          [
+            0.3745,
+            0.0652
+          ]
+        ],
+        "hero": [
+          0.5896,
+          0.595
+        ],
+        "drip": [
+          0.6203,
+          0.489
+        ],
+        "crumb": [
+          0.8089,
+          0.7895
+        ],
+        "bite": [
+          0.651,
+          0.6068
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.48,
+            0.06
+          ],
+          [
+            0.64,
+            0.12
+          ],
+          [
+            0.38,
+            0.1
+          ]
+        ],
+        "hero": [
+          0.52,
+          0.55
+        ],
+        "drip": [
+          0.54,
+          0.46
+        ],
+        "crumb": [
+          0.68,
+          0.76
+        ],
+        "bite": [
+          0.56,
+          0.56
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "drip": [
+          1.0
+        ],
+        "crumb": [
+          0.42
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0263,
+        0.0316,
+        0.9725,
+        0.9684
+      ]
+    },
+    "mantou": {
+      "id": "mantou",
+      "cn": "葱花馒头",
+      "en": "Scallion-Stuffed Steamed Buns",
+      "src": "/assets/food/mantou.webp",
+      "width": 1100,
+      "height": 804,
+      "aspect": 1.3682,
+      "cropSource": [
+        0.0347,
+        0.0,
+        0.9145,
+        0.9647
+      ],
+      "cropSourcePx": [
+        65,
+        0,
+        1712,
+        1204
+      ],
+      "textRemoved": true,
+      "notes": "Eight scallion buns; watercolour splashes/dots and top steam kept, title+subtitle notched out at bottom centre.",
+      "anchors": {
+        "steam": [
+          [
+            0.3697,
+            0.1037
+          ],
+          [
+            0.5743,
+            0.0622
+          ],
+          [
+            0.7334,
+            0.1348
+          ]
+        ],
+        "hero": [
+          0.4947,
+          0.7049
+        ],
+        "crumb": [
+          0.7534,
+          0.863
+        ],
+        "bite": [
+          0.5516,
+          0.7878
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.36,
+            0.1
+          ],
+          [
+            0.54,
+            0.06
+          ],
+          [
+            0.68,
+            0.13
+          ]
+        ],
+        "hero": [
+          0.47,
+          0.68
+        ],
+        "crumb": [
+          0.7,
+          0.86
+        ],
+        "bite": [
+          0.52,
+          0.76
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "crumb": [
+          0.42
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0218,
+        0.01,
+        0.9782,
+        0.9701
+      ]
+    },
+    "youdunzi": {
+      "id": "youdunzi",
+      "cn": "油墩子",
+      "en": "Fried Radish Fritters",
+      "src": "/assets/food/youdunzi.webp",
+      "width": 899,
+      "height": 606,
+      "aspect": 1.4835,
+      "cropSource": [
+        0.2039,
+        0.2009,
+        0.8728,
+        0.8772
+      ],
+      "cropSourcePx": [
+        274,
+        180,
+        1173,
+        786
+      ],
+      "textRemoved": true,
+      "notes": "Three fried radish fritters with cut face and chili; shadow kept, bottom text excluded.",
+      "anchors": {
+        "steam": [
+          [
+            0.2633,
+            0.02
+          ],
+          [
+            0.6371,
+            0.02
+          ]
+        ],
+        "hero": [
+          0.1938,
+          0.7669
+        ],
+        "crumb": [
+          0.5802,
+          0.8926
+        ],
+        "bite": [
+          0.7866,
+          0.3831
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.38,
+            0.1
+          ],
+          [
+            0.63,
+            0.16
+          ]
+        ],
+        "hero": [
+          0.32,
+          0.74
+        ],
+        "crumb": [
+          0.62,
+          0.88
+        ],
+        "bite": [
+          0.73,
+          0.46
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.0,
+          0.0
+        ],
+        "hero": [
+          0.93
+        ],
+        "crumb": [
+          0.45
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0256,
+        0.038,
+        0.9744,
+        0.962
+      ]
+    },
+    "rouyuan": {
+      "id": "rouyuan",
+      "cn": "肉圆",
+      "en": "Steamed Pork Meatballs",
+      "src": "/assets/food/rouyuan.webp",
+      "width": 888,
+      "height": 781,
+      "aspect": 1.137,
+      "cropSource": [
+        0.1622,
+        0.0435,
+        0.8229,
+        0.9152
+      ],
+      "cropSourcePx": [
+        218,
+        39,
+        1106,
+        820
+      ],
+      "textRemoved": true,
+      "notes": "Bamboo steamer with four meatballs; shadow kept, faint background wash above steamer dropped, bottom text notched out.",
+      "anchors": {
+        "steam": [
+          [
+            0.3599,
+            0.0418
+          ],
+          [
+            0.6172,
+            0.0992
+          ],
+          [
+            0.7837,
+            0.1795
+          ]
+        ],
+        "hero": [
+          0.3902,
+          0.6614
+        ],
+        "crumb": [
+          0.7362,
+          0.9077
+        ],
+        "bite": [
+          0.2994,
+          0.6958
+        ]
+      },
+      "anchorsRaw": {
+        "steam": [
+          [
+            0.4,
+            0.08
+          ],
+          [
+            0.57,
+            0.13
+          ],
+          [
+            0.68,
+            0.2
+          ]
+        ],
+        "hero": [
+          0.42,
+          0.62
+        ],
+        "crumb": [
+          0.65,
+          0.84
+        ],
+        "bite": [
+          0.36,
+          0.65
+        ]
+      },
+      "anchorsAlpha": {
+        "steam": [
+          0.04,
+          1.0,
+          1.0
+        ],
+        "hero": [
+          1.0
+        ],
+        "crumb": [
+          0.4
+        ],
+        "bite": [
+          1.0
+        ]
+      },
+      "alphaBBox": [
+        0.0259,
+        0.0295,
+        0.9729,
+        0.9692
+      ]
+    }
+  }
+}
