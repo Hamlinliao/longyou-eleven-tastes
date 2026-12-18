@@ -4,9 +4,10 @@
 
 > 人生一味，龙游很美味。
 > 一场江南冬雨里的手绘风物食图 —— 十一款龙游风味，沿八卦圆环次第入场，每一味都有独立的色、香、味、声。
-点击体验：https://longyou-eleven-tastes.surge.sh/
 **一个写给江南与家乡风味的互动作品**：11 张手绘水彩食物、可交互八卦食图、11 套独立动态与 ASMR、原创配乐《龙游拾味》与三轨混音、以及会真实咬下一口的终章。  
 **Vite + 原生 JavaScript + GSAP + Web Audio**，无 React、无 UI 框架、无图片/音频/字体 CDN；克隆后断网也能完整运行。
+
+再线体验：https://longyou-eleven-tastes.surge.sh/
 
 <p>
   <img src="docs/screenshots/01-home.jpg" alt="首页 · 龙游十一味八卦图" width="100%" />
